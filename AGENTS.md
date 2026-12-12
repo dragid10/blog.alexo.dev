@@ -144,16 +144,18 @@ A pre-commit hook (`scripts/audit-projects-hook.sh`) runs `--write` whenever a c
 
 - `@tinacms/cli` hoists old deps to root with yarn 1; `zod@^4` is a direct
   devDependency so Astro's prerender resolves zod 4 at the root. Don't "clean up".
-  Since the 2026-07 security remediation, cli's vite is forced to 6.4.3 via
+  Since the 2026-07 security remediation, cli's vite is forced to 7.3.x via
   `resolutions`, so Tailwind now runs via `@tailwindcss/vite` in `astro.config.ts`
   (Astro 7 no longer picks up `postcss.config.js`).
 - **Security resolutions block** in `package.json` pins many transitive deps
   (react-router 8 + react-router-dom 7 under the Tina admin, vite/esbuild under
   `@tinacms/cli`, etc.). When bumping `tinacms`/`@tinacms/cli`, re-check whether
-  each pin is still needed (`yarn audit`). Known accepted residual:
-  brace-expansion 2.1.2 DoS advisory (GHSA-mh99-v99m-4gvg) via minimatch 5/9
-  under Tina build tooling — build-time only, no untrusted input, no
-  CJS-compatible patched version exists.
+  each pin is still needed (`yarn audit`). Don't use `yarn upgrade`: yarn 1
+  writes some resolution names into `dependencies` (it swapped `js-yaml` 5 for
+  3); run it, restore `package.json`, then `yarn install`. Known residuals are
+  build and admin tooling only (zod 3 and katex under `tinacms`,
+  altair-express-middleware under `@tinacms/cli`, css-what under svgo,
+  postcss-selector-parser under `@tailwindcss/typography`).
 - `tsconfig.json` excludes `public/admin`, `tina/__generated__`, `vendor` —
   `astro check` OOMs or errors on generated/vendored files otherwise.
 - Tina Cloud env vars on Vercel are type "sensitive" (`vercel env pull` shows them
@@ -188,7 +190,7 @@ A pre-commit hook (`scripts/audit-projects-hook.sh`) runs `--write` whenever a c
 - RSS/Buttondown email rendering has its own quirks and gotchas (separate
   markdown-it pass, embed cards, image handling). See local notes / agent
   memory — not documented here (see `AGENTS.local.md`).
-- `patches/remark-link-card-plus+0.7.4.patch` makes embed cards fault-tolerant.
+- `patches/remark-link-card-plus+0.9.1.patch` makes embed cards fault-tolerant.
   Upstream runs all of a page's card transformers under `Promise.all` and calls
   `fetch` for the Google favicon fallback with no error handling, so a single
   unreachable URL drops **every** card on that page (the plugin logs the error
