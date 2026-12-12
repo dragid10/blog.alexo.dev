@@ -80,6 +80,8 @@ export const GET: APIRoute = async ({ props, url }) => {
             type: "div",
             props: {
               style: {
+                // Positioned so it paints above the absolute back card (satori >= 0.64).
+                position: "relative",
                 border: "4px solid #000",
                 background: "#fefbfb",
                 borderRadius: "4px",
@@ -105,6 +107,7 @@ export const GET: APIRoute = async ({ props, url }) => {
                       type: "p",
                       props: {
                         style: {
+                          margin: "16px 0",
                           fontSize: 72,
                           fontWeight: "bold",
                           maxHeight: "84%",
