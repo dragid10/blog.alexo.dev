@@ -1,6 +1,6 @@
 ---
 title: "Glyphlings"
-description: ""
+description: "fun little game that makes use of endless amount of QR codes around you"
 demo: "https://glyphs.alexo.dev"
 status: "active"
 tags: ["typescript", "game", "pwa"]
