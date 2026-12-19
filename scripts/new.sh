@@ -27,12 +27,14 @@ Usage:
 
 Commands:
   post       Create a new blog post draft
+  whats-up   Create the next "What's Up With Alex?" draft
   project    Create a new project card
   talk       Add a speaking engagement to speaking.yaml
 
 Examples:
   ./scripts/new.sh post
   ./scripts/new.sh post --title "My Post" --tags "python, tutorial"
+  ./scripts/new.sh whats-up
   ./scripts/new.sh project --title "Cool App" --repo https://github.com/me/app
   ./scripts/new.sh talk --event "PyOhio 2026" --talk "My Talk"
 
@@ -64,6 +66,32 @@ Flags:
   -h, --help             Show this help
 
 Output: src/content/posts/<slug>.md with draft: true
+EOF
+}
+
+usage_whats_up() {
+  cat <<'EOF'
+new.sh whats-up - create the next "What's Up With Alex?" draft
+
+Usage:
+  ./scripts/new.sh whats-up [flags]
+
+Examples:
+  ./scripts/new.sh whats-up
+  ./scripts/new.sh whats-up --description "Where I've been" --vol 5
+
+Flags:
+  --vol N                Volume number (default: one after the highest so far)
+  --description DESC     One-sentence description for SEO/OG (required, prompted if omitted)
+  --tags "TAG, TAG"      Comma-separated tags (default: slice-of-life, reflection)
+  --slug SLUG            URL slug (default: whats-up-with-alex-vol-N)
+  -h, --help             Show this help
+
+The highest volume is taken from the posts in this repo, plus the drafts in
+OBSIDIAN_POSTS_PATH if that is set.
+
+Output: src/content/posts/whats-up-with-alex-vol-N.md with draft: true and
+the usual section headings
 EOF
 }
 
@@ -133,13 +161,14 @@ esac
 # All possible flag values — initialized empty
 TITLE="" DESCRIPTION="" TAGS="" URL_SLUG="" REPO_URL="" DEMO_URL="" STATUS=""
 SORT_ORDER="" YEAR="" EVENT_NAME="" TALK_TYPE="" TALK_TITLE=""
-RECAP_URL="" SLIDES_URL="" VIDEO_URL=""
+RECAP_URL="" SLIDES_URL="" VIDEO_URL="" VOLUME="" POST_BODY=""
 
 while [ $# -gt 0 ]; do
   case "$1" in
     -h|--help)
       case "$SUBCOMMAND" in
         post)          usage_post ;;
+        whats-up)      usage_whats_up ;;
         project)       usage_project ;;
         talk|speaking) usage_talk ;;
         *)             usage ;;
@@ -149,6 +178,7 @@ while [ $# -gt 0 ]; do
     --description) DESCRIPTION="$2"; shift 2 ;;
     --tags)        TAGS="$2"; shift 2 ;;
     --slug)        URL_SLUG="$2"; shift 2 ;;
+    --vol)         VOLUME="$2"; shift 2 ;;
     --repo)        REPO_URL="$2"; shift 2 ;;
     --demo)        DEMO_URL="$2"; shift 2 ;;
     --status)      STATUS="$2"; shift 2 ;;
@@ -310,12 +340,50 @@ new_post() {
     echo "draft: true"
     echo "---"
     echo ""
+    if [ -n "$POST_BODY" ]; then printf '%s\n' "$POST_BODY"; fi
   } > "$output_path"
 
   echo ""
   echo "Created $output_path (draft)"
   echo "URL when published: /posts/$URL_SLUG/"
   echo "Write the post, set draft: false, then open a PR."
+}
+
+# ---------------------------------------------------------------------------
+# Subcommand: whats-up
+# ---------------------------------------------------------------------------
+
+# Print the highest "What's Up With Alex? Vol. N" number found in post titles
+# (0 if there are none). Checks the repo, and the Obsidian drafts if configured.
+highest_whats_up_volume() {
+  local post_dirs=("$REPO_POSTS_DIR")
+  if [ -d "${OBSIDIAN_POSTS_PATH:-}" ]; then post_dirs+=("$OBSIDIAN_POSTS_PATH"); fi
+
+  { find "${post_dirs[@]}" -maxdepth 1 -name '*.md' \
+      -exec sed -nE 's/^title:.*Up With Alex.*Vol\. *0*([0-9]+).*/\1/p' {} +
+    echo 0
+  } | sort -n | tail -1
+}
+
+new_whats_up() {
+  [ -n "$VOLUME" ] || VOLUME=$(($(highest_whats_up_volume) + 1))
+  case "$VOLUME" in
+    *[!0-9]*) echo "Invalid volume number: $VOLUME" >&2; exit 1 ;;
+  esac
+
+  TITLE="What's Up With Alex? Vol. $VOLUME"
+  TAGS="${TAGS:-slice-of-life, reflection}"
+  POST_BODY="## How I'm doing
+
+## Cool things to share
+
+## Something I'm excited for
+
+## A random thought
+
+## Wrapping up"
+
+  new_post
 }
 
 # ---------------------------------------------------------------------------
@@ -417,16 +485,18 @@ new_talk() {
 # ---------------------------------------------------------------------------
 case "$SUBCOMMAND" in
   post)            new_post ;;
+  whats-up)        new_whats_up ;;
   project)         new_project ;;
   talk|speaking)   new_talk ;;
   "")
     # No subcommand — let the user pick interactively if gum is available
     if [ -n "$HAS_GUM" ]; then
-      SUBCOMMAND="$(printf 'post\nproject\ntalk' | gum choose --header "What would you like to create?")"
+      SUBCOMMAND="$(printf 'post\nwhats-up\nproject\ntalk' | gum choose --header "What would you like to create?")"
       case "$SUBCOMMAND" in
-        post)    new_post ;;
-        project) new_project ;;
-        talk)    new_talk ;;
+        post)     new_post ;;
+        whats-up) new_whats_up ;;
+        project)  new_project ;;
+        talk)     new_talk ;;
       esac
     else
       usage
