@@ -10,7 +10,7 @@ const Project: Collection = {
     description: "",
     status: "active",
     tags: [],
-    featured: false,
+    added: new Date().toISOString(),
   }),
   ui: {
     filename: {
@@ -98,16 +98,17 @@ const Project: Collection = {
         "Scale screenshots up without blurring (for tiny images like Pebble screens)",
     },
     {
-      label: "Featured",
-      name: "featured",
-      type: "boolean",
-      description: "Show at the top of the projects page",
+      label: "Added",
+      name: "added",
+      type: "datetime",
+      required: true,
+      description: "Date added to the site (newest first on the projects page)",
     },
     {
       label: "Order",
       name: "order",
       type: "number",
-      description: "Sort order (lower = first)",
+      description: "Order among projects added on the same day (lower = first)",
     },
     {
       type: "rich-text",

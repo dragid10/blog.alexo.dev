@@ -11,6 +11,7 @@ screenshots:
     alt: "The alexo.dev home page on a phone, with headshot, socials, and links"
   - src: "/assets/uploads/projects/this-website/desktop.png"
     alt: "The alexo.dev home page on desktop"
+added: 2026-06-12
 order: 6
 ---
 

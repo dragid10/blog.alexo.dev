@@ -85,8 +85,7 @@ Flags:
   --demo URL             Live/demo URL
   --status STATUS        active, maintained, or archived (default: active)
   --tags "TAG, TAG"      Comma-separated tags
-  --featured             Mark as featured on the projects page
-  --order N              Sort order (number)
+  --order N              Order among projects added the same day (lower = first)
   --slug SLUG            Filename slug (default: derived from title)
   -h, --help             Show this help
 
@@ -133,7 +132,7 @@ esac
 
 # All possible flag values — initialized empty
 TITLE="" DESCRIPTION="" TAGS="" URL_SLUG="" REPO_URL="" DEMO_URL="" STATUS=""
-IS_FEATURED="" SORT_ORDER="" YEAR="" EVENT_NAME="" TALK_TYPE="" TALK_TITLE=""
+SORT_ORDER="" YEAR="" EVENT_NAME="" TALK_TYPE="" TALK_TITLE=""
 RECAP_URL="" SLIDES_URL="" VIDEO_URL=""
 
 while [ $# -gt 0 ]; do
@@ -153,7 +152,6 @@ while [ $# -gt 0 ]; do
     --repo)        REPO_URL="$2"; shift 2 ;;
     --demo)        DEMO_URL="$2"; shift 2 ;;
     --status)      STATUS="$2"; shift 2 ;;
-    --featured)    IS_FEATURED="y"; shift ;;
     --order)       SORT_ORDER="$2"; shift 2 ;;
     --year)        YEAR="$2"; shift 2 ;;
     --event)       EVENT_NAME="$2"; shift 2 ;;
@@ -339,15 +337,6 @@ new_project() {
 
   prompt_for_value TAGS "Tags (comma separated, lowercase)"
 
-  # Featured: gum confirm or text prompt
-  if [ -z "$IS_FEATURED" ] && [ -n "$HAS_GUM" ]; then
-    gum confirm "Featured on the projects page?" && IS_FEATURED="y" || IS_FEATURED="n"
-  else
-    prompt_for_value IS_FEATURED "Featured? (y/N)" "n"
-  fi
-
-  prompt_for_value SORT_ORDER "Order (number, blank to skip)"
-
   [ -n "$URL_SLUG" ] || URL_SLUG="$(title_to_slug "$TITLE")"
   local output_path="$REPO_PROJECTS_DIR/$URL_SLUG.md"
   refuse_if_file_exists "$output_path"
@@ -367,7 +356,7 @@ new_project() {
     if [ -n "$DEMO_URL" ]; then echo "demo: $(yaml_quote "$DEMO_URL")"; fi
     echo "status: $(yaml_quote "$STATUS")"
     if [ -n "$inline_tags" ]; then echo "tags: [$inline_tags]"; fi
-    case "$IS_FEATURED" in y|Y|yes|true) echo "featured: true" ;; esac
+    echo "added: $(date +%F)"
     if [ -n "$SORT_ORDER" ]; then echo "order: $SORT_ORDER"; fi
     echo "---"
   } > "$output_path"
