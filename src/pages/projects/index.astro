@@ -4,22 +4,11 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Footer from "@/components/Footer.astro";
+import { getSortedProjects } from "@/utils/getSortedProjects";
 import { statusColors } from "@/utils/projectStatus";
 import config from "@/config";
 
-const allProjects = await getCollection("projects");
-
-const sortProjects = (
-  a: (typeof allProjects)[number],
-  b: (typeof allProjects)[number]
-) => {
-  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
-  if (a.data.order != null && b.data.order != null)
-    return a.data.order - b.data.order;
-  if (a.data.order != null) return -1;
-  if (b.data.order != null) return 1;
-  return a.data.title.localeCompare(b.data.title);
-};
+const allProjects = getSortedProjects(await getCollection("projects"));
 
 const sections = [
   { status: "active", heading: "Active" },
@@ -28,9 +17,7 @@ const sections = [
 ]
   .map(section => ({
     ...section,
-    projects: allProjects
-      .filter(p => p.data.status === section.status)
-      .sort(sortProjects),
+    projects: allProjects.filter(p => p.data.status === section.status),
   }))
   .filter(section => section.projects.length > 0);
 ---
