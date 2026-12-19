@@ -24,6 +24,7 @@ yarn lint         # eslint
 yarn format       # prettier --write
 
 ./scripts/new.sh post     # scaffold a draft post (prompts, or flags: --title --description --tags)
+./scripts/new.sh whats-up  # scaffold the next "What's Up With Alex?" volume (--vol --description --tags)
 ./scripts/new.sh project  # scaffold a project card (--title --description --repo --status ...)
 ./scripts/new.sh talk     # add a speaking engagement to speaking.yaml (--year --event --talk ...)
 ./scripts/tag.sh           # interactive tag editor — pick source (Obsidian/repo), post, tags (requires gum)
@@ -76,7 +77,7 @@ Node 24 via asdf (`.tool-versions`). Yarn classic 1.22.
 - **Nav**: Home, Blog (route stays `/posts/`), Speaking, Projects, About (text
   links) + Search, Theme toggle (icon buttons). Tags and Archives pages exist but
   are not in the nav. Nav labels live in `src/i18n/lang/en.ts`.
-- **Scripts**: `scripts/new.sh` (scaffold post/project/talk),
+- **Scripts**: `scripts/new.sh` (scaffold post/whats-up/project/talk),
   `scripts/tag.sh` (interactive tag editor, requires `gum`), and
   `scripts/publish.sh` (import an Obsidian draft; honors `BLOG_REPO_PATH` env var).
   Plain bash, no dependencies beyond gum for tag.sh, flags documented in each
