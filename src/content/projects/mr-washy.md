@@ -20,6 +20,7 @@ screenshots:
   - src: "/assets/uploads/projects/mr-washy/basalt.png"
     alt: "Mr. Washy watchface on a Pebble Time"
     caption: "Pebble Time"
+added: 2026-10-25
 order: 7
 ---
 

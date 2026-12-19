@@ -14,6 +14,7 @@ screenshots:
     alt: "ResMed Stats showing an okay myAir score"
   - src: "/assets/uploads/projects/resmed-stats/score-bad.png"
     alt: "ResMed Stats showing a poor myAir score"
+added: 2026-10-25
 order: 8
 ---
 

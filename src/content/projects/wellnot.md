@@ -18,7 +18,7 @@ screenshots:
     alt: "Wellnot summary with frequency patterns"
   - src: "/assets/uploads/i-released-a-wellness-app-like-2-months-ago/Screenshot_20260628-223710.png"
     alt: "Wellnot achievements page"
-featured: true
+added: 2026-06-12
 order: 1
 ---
 

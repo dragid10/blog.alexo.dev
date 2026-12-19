@@ -11,6 +11,7 @@ screenshots:
     alt: "Which Filament on a phone"
   - src: "/assets/uploads/projects/which-filament/desktop.png"
     alt: "Which Filament home page with print categories on the left and materials like PLA, PETG, and ABS"
+added: 2026-10-25
 order: 9
 ---
 
