@@ -16,4 +16,4 @@ So here we go. Opinion number 1:
 > [!opinion]
 > **Ice cream is overrated.** It is. It's overrated.
 >
-> Ice cream is at its best when it's sandwiched between two things. So an ice cream sandwich or a Choco Taco. Rest in peace, Choco Taco.
+> Ice cream is at its best when it's sandwiched between two things. So an ice cream sandwich or a Choco Taco (RIP).
