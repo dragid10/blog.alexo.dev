@@ -1,5 +1,6 @@
 import sanitizeHtml from "sanitize-html";
 import MarkdownIt from "markdown-it";
+import { labelOpinionCallouts } from "./opinionCallout";
 
 const parser = new MarkdownIt({ linkify: true });
 
@@ -18,7 +19,7 @@ export function rewriteRelativeUrls(html: string, siteUrl: string): string {
 }
 
 export function renderRssContent(markdown: string, siteUrl: string): string {
-  const html = sanitizeHtml(parser.render(markdown), {
+  const html = sanitizeHtml(parser.render(labelOpinionCallouts(markdown)), {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img"]),
   });
   return rewriteRelativeUrls(html, siteUrl);

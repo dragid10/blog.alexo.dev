@@ -28,6 +28,7 @@ Usage:
 Commands:
   post       Create a new blog post draft
   whats-up   Create the next "What's Up With Alex?" draft
+  opinion    Create the next "Alex's Opinions" draft
   project    Create a new project card
   talk       Add a speaking engagement to speaking.yaml
 
@@ -35,6 +36,7 @@ Examples:
   ./scripts/new.sh post
   ./scripts/new.sh post --title "My Post" --tags "python, tutorial"
   ./scripts/new.sh whats-up
+  ./scripts/new.sh opinion
   ./scripts/new.sh project --title "Cool App" --repo https://github.com/me/app
   ./scripts/new.sh talk --event "PyOhio 2026" --talk "My Talk"
 
@@ -92,6 +94,32 @@ OBSIDIAN_POSTS_PATH if that is set.
 
 Output: src/content/posts/whats-up-with-alex-vol-N.md with draft: true and
 the usual section headings
+EOF
+}
+
+usage_opinion() {
+  cat <<'EOF'
+new.sh opinion - create the next "Alex's Opinions" draft
+
+Usage:
+  ./scripts/new.sh opinion [flags]
+
+Examples:
+  ./scripts/new.sh opinion
+  ./scripts/new.sh opinion --description "A short description" --num 5
+
+Flags:
+  --num N                Opinion number (default: one after the highest so far)
+  --description DESC     One-sentence description for SEO/OG (required, prompted if omitted)
+  --tags "TAG, TAG"      Comma-separated tags (default: alexs-opinions)
+  --slug SLUG            URL slug (default: alexs-opinions-N)
+  -h, --help             Show this help
+
+The highest number is taken from the posts in this repo, plus the drafts in
+OBSIDIAN_POSTS_PATH if that is set.
+
+Output: src/content/posts/alexs-opinions-N.md with draft: true and an empty
+opinion block to fill in
 EOF
 }
 
@@ -161,7 +189,7 @@ esac
 # All possible flag values — initialized empty
 TITLE="" DESCRIPTION="" TAGS="" URL_SLUG="" REPO_URL="" DEMO_URL="" STATUS=""
 SORT_ORDER="" YEAR="" EVENT_NAME="" TALK_TYPE="" TALK_TITLE=""
-RECAP_URL="" SLIDES_URL="" VIDEO_URL="" VOLUME="" POST_BODY=""
+RECAP_URL="" SLIDES_URL="" VIDEO_URL="" VOLUME="" OPINION_NUMBER="" POST_BODY=""
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -169,6 +197,7 @@ while [ $# -gt 0 ]; do
       case "$SUBCOMMAND" in
         post)          usage_post ;;
         whats-up)      usage_whats_up ;;
+        opinion)       usage_opinion ;;
         project)       usage_project ;;
         talk|speaking) usage_talk ;;
         *)             usage ;;
@@ -179,6 +208,7 @@ while [ $# -gt 0 ]; do
     --tags)        TAGS="$2"; shift 2 ;;
     --slug)        URL_SLUG="$2"; shift 2 ;;
     --vol)         VOLUME="$2"; shift 2 ;;
+    --num)         OPINION_NUMBER="$2"; shift 2 ;;
     --repo)        REPO_URL="$2"; shift 2 ;;
     --demo)        DEMO_URL="$2"; shift 2 ;;
     --status)      STATUS="$2"; shift 2 ;;
@@ -350,23 +380,28 @@ new_post() {
 }
 
 # ---------------------------------------------------------------------------
-# Subcommand: whats-up
+# Numbered series (whats-up, opinion)
 # ---------------------------------------------------------------------------
 
-# Print the highest "What's Up With Alex? Vol. N" number found in post titles
-# (0 if there are none). Checks the repo, and the Obsidian drafts if configured.
-highest_whats_up_volume() {
+# Print the highest number a series has reached in post titles (0 if none).
+# Checks the repo, and the Obsidian drafts if configured.
+# Usage: highest_series_number "regex for the title text before the number"
+highest_series_number() {
+  local title_pattern="$1"
   local post_dirs=("$REPO_POSTS_DIR")
   if [ -d "${OBSIDIAN_POSTS_PATH:-}" ]; then post_dirs+=("$OBSIDIAN_POSTS_PATH"); fi
 
   { find "${post_dirs[@]}" -maxdepth 1 -name '*.md' \
-      -exec sed -nE 's/^title:.*Up With Alex.*Vol\. *0*([0-9]+).*/\1/p' {} +
+      -exec sed -nE "s/^title:.*$title_pattern *0*([0-9]+).*/\1/p" {} +
     echo 0
   } | sort -n | tail -1
 }
 
+# ---------------------------------------------------------------------------
+# Subcommand: whats-up
+# ---------------------------------------------------------------------------
 new_whats_up() {
-  [ -n "$VOLUME" ] || VOLUME=$(($(highest_whats_up_volume) + 1))
+  [ -n "$VOLUME" ] || VOLUME=$(($(highest_series_number 'Up With Alex.*Vol\.') + 1))
   case "$VOLUME" in
     *[!0-9]*) echo "Invalid volume number: $VOLUME" >&2; exit 1 ;;
   esac
@@ -382,6 +417,23 @@ new_whats_up() {
 ## A random thought
 
 ## Wrapping up"
+
+  new_post
+}
+
+# ---------------------------------------------------------------------------
+# Subcommand: opinion
+# ---------------------------------------------------------------------------
+new_opinion() {
+  [ -n "$OPINION_NUMBER" ] || OPINION_NUMBER=$(($(highest_series_number 'Alex.s Opinions #') + 1))
+  case "$OPINION_NUMBER" in
+    *[!0-9]*) echo "Invalid opinion number: $OPINION_NUMBER" >&2; exit 1 ;;
+  esac
+
+  TITLE="Alex's Opinions #$OPINION_NUMBER"
+  TAGS="${TAGS:-alexs-opinions}"
+  POST_BODY="> [!opinion]
+>"
 
   new_post
 }
@@ -486,15 +538,17 @@ new_talk() {
 case "$SUBCOMMAND" in
   post)            new_post ;;
   whats-up)        new_whats_up ;;
+  opinion)         new_opinion ;;
   project)         new_project ;;
   talk|speaking)   new_talk ;;
   "")
     # No subcommand — let the user pick interactively if gum is available
     if [ -n "$HAS_GUM" ]; then
-      SUBCOMMAND="$(printf 'post\nwhats-up\nproject\ntalk' | gum choose --header "What would you like to create?")"
+      SUBCOMMAND="$(printf 'post\nwhats-up\nopinion\nproject\ntalk' | gum choose --header "What would you like to create?")"
       case "$SUBCOMMAND" in
         post)     new_post ;;
         whats-up) new_whats_up ;;
+        opinion)  new_opinion ;;
         project)  new_project ;;
         talk)     new_talk ;;
       esac

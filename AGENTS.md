@@ -25,6 +25,7 @@ yarn format       # prettier --write
 
 ./scripts/new.sh post     # scaffold a draft post (prompts, or flags: --title --description --tags)
 ./scripts/new.sh whats-up  # scaffold the next "What's Up With Alex?" volume (--vol --description --tags)
+./scripts/new.sh opinion   # scaffold the next "Alex's Opinions" post (--num --description --tags)
 ./scripts/new.sh project  # scaffold a project card (--title --description --repo --status ...)
 ./scripts/new.sh talk     # add a speaking engagement to speaking.yaml (--year --event --talk ...)
 ./scripts/tag.sh           # interactive tag editor — pick source (Obsidian/repo), post, tags (requires gum)
@@ -77,11 +78,16 @@ Node 24 via asdf (`.tool-versions`). Yarn classic 1.22.
 - **Nav**: Home, Blog (route stays `/posts/`), Speaking, Projects, About (text
   links) + Search, Theme toggle (icon buttons). Tags and Archives pages exist but
   are not in the nav. Nav labels live in `src/i18n/lang/en.ts`.
-- **Scripts**: `scripts/new.sh` (scaffold post/whats-up/project/talk),
+- **Scripts**: `scripts/new.sh` (scaffold post/whats-up/opinion/project/talk),
   `scripts/tag.sh` (interactive tag editor, requires `gum`), and
   `scripts/publish.sh` (import an Obsidian draft; honors `BLOG_REPO_PATH` env var).
   Plain bash, no dependencies beyond gum for tag.sh, flags documented in each
   file's header.
+- **Opinion block**: `> [!opinion]` in any post renders as Alex's face and a speech
+  bubble. "Alex's Opinions #N" posts use it, and it works mid-post too. It is a custom
+  `rehype-callouts` type (`astro.config.ts`) styled in `src/styles/opinion.css`. Text
+  after the marker replaces the "Alex's Opinion" label. The feed and email version has
+  no callouts, so `src/utils/opinionCallout.ts` turns the marker into a bold label there.
 - **Commit graph**: `src/components/CommitGraph.astro` — client-side fetch from
   jogruber API, theme-aware colors. Uses `astro:page-load` event to re-init after
   SPA navigation (Astro ClientRouter pattern).
@@ -119,6 +125,7 @@ display as-is on the site (slug-based dedup). Current standard tags:
 |----------|------|
 | Format | `tutorial`, `opinion`, `reflection`, `til`, `project`, `speaking` |
 | Topic | `python`, `devops`, `linux`, `open-source`, `hardware`, `web`, `productivity` |
+| Series | `alexs-opinions` |
 | Vibe | `slice-of-life`, `media`, `career`, `learning`, `travel` |
 
 To add a new tag: append it to `scripts/tags.txt` (alphabetical order).

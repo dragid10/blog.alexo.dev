@@ -62,4 +62,24 @@ describe("renderRssContent", () => {
     const result = renderRssContent(md, SITE_URL);
     expect(result).toContain('href="https://alexo.dev/posts/another-post/"');
   });
+
+  it("labels opinion callouts instead of leaking the marker", () => {
+    const result = renderRssContent("> [!opinion]\n> Tea is great.", SITE_URL);
+    expect(result).not.toContain("[!opinion]");
+    expect(result).toMatch(
+      /<blockquote>\s*<p><strong>Alex's Opinion<\/strong><\/p>\s*<p>Tea is great\.<\/p>\s*<\/blockquote>/
+    );
+  });
+
+  it("uses a custom opinion label, folded or not", () => {
+    const md = "> [!opinion]- Hot take\n> Tea is great.";
+    const result = renderRssContent(md, SITE_URL);
+    expect(result).toContain("<strong>Hot take</strong>");
+    expect(result).toContain("<p>Tea is great.</p>");
+  });
+
+  it("leaves other quotes alone", () => {
+    const result = renderRssContent("> Just a quote.", SITE_URL);
+    expect(result).not.toContain("<strong>");
+  });
 });

@@ -60,8 +60,19 @@ Tips:
 ```bash
 ./scripts/new.sh post     # draft post in src/content/posts/
 ./scripts/new.sh whats-up # next "What's Up With Alex?" volume, numbered for you
+./scripts/new.sh opinion  # next "Alex's Opinions" post, numbered for you
 ./scripts/new.sh project  # project card in src/content/projects/
 ./scripts/new.sh talk     # speaking engagement added to src/data/speaking.yaml
+```
+
+## Opinion blocks
+
+Any post can hold an opinion in its own speech-bubble look, using Obsidian's
+callout syntax:
+
+```md
+> [!opinion]
+> The opinion goes here.
 ```
 
 ## Other ways to publish
