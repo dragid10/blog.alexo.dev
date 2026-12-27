@@ -16,6 +16,7 @@ import {
   transformerNotationHighlight,
   transformerNotationWordHighlight,
 } from "@shikijs/transformers";
+import { OPINION_LABEL } from "./src/utils/opinionCallout";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import tailwindcss from "@tailwindcss/vite";
 import config from "./astro-paper.config";
@@ -43,7 +44,17 @@ export default defineConfig({
         [remarkCollapse, { test: "Table of contents" }],
         [remarkLinkCard, { cache: true, shortenUrl: true }],
       ],
-      rehypePlugins: [rehypeCallouts],
+      rehypePlugins: [
+        [
+          rehypeCallouts,
+          // The icon slot is empty: opinion.css fills it with Alex's face.
+          {
+            callouts: {
+              opinion: { title: OPINION_LABEL, indicator: "<span></span>" },
+            },
+          },
+        ],
+      ],
     }),
     shikiConfig: {
       themes: { light: "min-light", dark: "night-owl" },

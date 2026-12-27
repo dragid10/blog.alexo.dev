@@ -1,0 +1,70 @@
+/*
+ * The "opinion" callout (`> [!opinion]`): Alex's face and a speech bubble, so an
+ * opinion reads as Alex saying something, wherever it sits in a post.
+ *
+ * Unlayered on purpose: the rehype-callouts theme is too, and would otherwise win.
+ */
+.callout[data-callout="opinion"] {
+  --bubble-bg: color-mix(in srgb, var(--accent) 9%, var(--background));
+  --bubble-line: var(--accent);
+
+  overflow: visible;
+  padding: 0;
+  margin: 2.25em 0;
+  background: none;
+  mix-blend-mode: normal;
+}
+
+.callout[data-callout="opinion"] > .callout-title {
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--foreground);
+}
+
+.callout[data-callout="opinion"] > .callout-title > .callout-title-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2px solid var(--bubble-line);
+  border-radius: 50%;
+  background: url("../assets/images/opinion-avatar.webp") center / cover;
+}
+
+.callout[data-callout="opinion"] > .callout-title > .callout-title-text {
+  font-weight: 700;
+}
+
+.callout[data-callout="opinion"] > .callout-content {
+  position: relative;
+  overflow: visible;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--bubble-line);
+  border-radius: 1.25rem;
+  background: var(--bubble-bg);
+  font-size: 1.25em;
+  line-height: 1.5;
+}
+
+/* The bubble's tail, pointing up at the face. */
+.callout[data-callout="opinion"] > .callout-content::before {
+  content: "";
+  position: absolute;
+  top: calc(-0.5rem - 1px);
+  left: calc(1.25rem - 2px);
+  width: 1rem;
+  height: 1rem;
+  border: solid var(--bubble-line);
+  border-width: 2px 0 0 2px;
+  background: linear-gradient(135deg, var(--bubble-bg) 50%, transparent 50%);
+  transform: rotate(45deg);
+}
+
+.callout[data-callout="opinion"] > .callout-content > :first-child {
+  margin-top: 0;
+}
+
+.callout[data-callout="opinion"] > .callout-content > :last-child {
+  margin-bottom: 0;
+}

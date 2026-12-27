@@ -1,3 +1,4 @@
+alexs-opinions
 career
 devops
 hardware
