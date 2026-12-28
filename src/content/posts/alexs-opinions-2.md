@@ -1,13 +1,11 @@
 ---
 title: "Alex's Opinions #2"
-description: "Monopoly is a great board game."
-pubDatetime: 2026-12-27T23:32:33Z
+description: "Monopoly is actually a fun board game."
+pubDatetime: 2026-12-28T00:51:29Z
 tags:
   - "alexs-opinions"
 draft: false
 ---
 
 > [!opinion]
-> **Monopoly is a great board game.** And it needs to be played in its purest form. All variants of Monopoly are bad and make the game imbalanced.
->
-> Vanilla Monopoly ONLY.
+> **Monopoly is actually a fun board game.** The reason it takes so long for people is that they don't play by the official rules.
