@@ -3,11 +3,9 @@ title: "I created a Tidbyt app!"
 description: "I built a Tidbyt app in Starlark that shows live FRC team rankings during competition season."
 pubDatetime: 2025-03-20T12:00:00Z
 tags:
-  - "Programming"
-  - "Projects"
-  - "Hardware"
-  - "IOT"
-  - "Open Source"
+  - "project"
+  - "hardware"
+  - "open-source"
 ---
 With the First Robotics Competition season here, I took some time during a Saturday shop session to create a new Tidbyt app that I'm pretty darn proud of!
 

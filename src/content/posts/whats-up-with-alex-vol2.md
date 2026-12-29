@@ -3,6 +3,7 @@ title: What's Up With Alex Vol.2
 description: More of alex
 pubDatetime: 2026-08-08T21:57:26Z
 tags:
+  - "whats-up-with-alex"
   - "slice-of-life"
   - "media"
   - "hardware"

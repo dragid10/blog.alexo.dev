@@ -3,7 +3,7 @@ title: "What consistency looks like"
 description: "Definitely not this"
 pubDatetime: 2024-02-07T12:00:00Z
 tags:
-  - "Reflection"
+  - "reflection"
 ---
 Obviously, I haven't been very consistent with posting to this blog. Originally, I had created it because I wanted to have something cool to put on my resume. I made a handful of posts and then got overwhelmed because it felt like I had nothing new or interesting to talk about. I then started putting pressure on myself to "cool" and "interesting" side-projects, just so I had something to write about on my blog. Even though I love coding, I've found myself struggling to do it after work. And this is really what led to me avoiding this blog for about 2 years. It all felt like too much stress and pressure that I was putting on myself to be hip and cool.
 

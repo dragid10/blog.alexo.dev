@@ -173,6 +173,106 @@
       "permanent": true
     },
     {
+      "source": "/tags/programming",
+      "destination": "/tags/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/programming/",
+      "destination": "/tags/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/resources",
+      "destination": "/tags/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/resources/",
+      "destination": "/tags/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/others",
+      "destination": "/tags/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/others/",
+      "destination": "/tags/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/projects",
+      "destination": "/tags/project/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/projects/",
+      "destination": "/tags/project/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/fun",
+      "destination": "/tags/slice-of-life/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/fun/",
+      "destination": "/tags/slice-of-life/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/thoughts",
+      "destination": "/tags/opinion/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/thoughts/",
+      "destination": "/tags/opinion/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/learning",
+      "destination": "/tags/til/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/learning/",
+      "destination": "/tags/til/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/quick-tip",
+      "destination": "/tags/til/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/quick-tip/",
+      "destination": "/tags/til/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/guide",
+      "destination": "/tags/tutorial/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/guide/",
+      "destination": "/tags/tutorial/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/iot",
+      "destination": "/tags/hardware/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/iot/",
+      "destination": "/tags/hardware/",
+      "permanent": true
+    },
+    {
       "source": "/tag/:slug(.*)",
       "destination": "/posts/",
       "permanent": true

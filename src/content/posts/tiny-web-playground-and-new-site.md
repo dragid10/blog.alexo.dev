@@ -3,7 +3,8 @@ title: TinyWebPlayground (and why I finally moved to Astro for my site)
 description: "A cool thing on the web that my friend made, and why I finally consolidated my personal site and blog."
 pubDatetime: 2026-06-18T19:56:24Z
 tags:
-  - others
+  - "project"
+  - "web"
 draft: false
 ---
 

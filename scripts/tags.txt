@@ -1,8 +1,8 @@
 alexs-opinions
 career
 devops
+food
 hardware
-learning
 linux
 media
 open-source
@@ -17,3 +17,4 @@ til
 travel
 tutorial
 web
+whats-up-with-alex

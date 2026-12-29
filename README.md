@@ -18,7 +18,7 @@ and [TinaCMS](https://tina.io), deployed on Vercel. All content is plain markdow
    description: "One or two sentences. Required, shows up in cards and SEO."
    pubDatetime: 2026-06-11T12:00:00Z
    tags:
-     - Programming
+     - tutorial
    draft: true
    ---
    ```

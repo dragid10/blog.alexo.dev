@@ -3,9 +3,8 @@ title: "Media consumed in 2023"
 description: "Everything I watched, read, and played in 2023."
 pubDatetime: 2024-02-11T12:00:00Z
 tags:
-  - "Media"
-  - "Fun"
-  - "Slice-of-life"
+  - "media"
+  - "slice-of-life"
 ---
 I'm doing this post for 2 reason:
 1. I want to share some of the media I consumed last year, just so people get to know me (and also perhaps so they get inspiration)

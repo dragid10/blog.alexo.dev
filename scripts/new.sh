@@ -85,7 +85,8 @@ Examples:
 Flags:
   --vol N                Volume number (default: one after the highest so far)
   --description DESC     One-sentence description for SEO/OG (required, prompted if omitted)
-  --tags "TAG, TAG"      Comma-separated tags (default: slice-of-life, reflection)
+  --tags "TAG, TAG"      Comma-separated tags (default: whats-up-with-alex,
+                         slice-of-life, reflection)
   --slug SLUG            URL slug (default: whats-up-with-alex-vol-N)
   -h, --help             Show this help
 
@@ -407,7 +408,7 @@ new_whats_up() {
   esac
 
   TITLE="What's Up With Alex? Vol. $VOLUME"
-  TAGS="${TAGS:-slice-of-life, reflection}"
+  TAGS="${TAGS:-whats-up-with-alex, slice-of-life, reflection}"
   POST_BODY="## How I'm doing
 
 ## Cool things to share

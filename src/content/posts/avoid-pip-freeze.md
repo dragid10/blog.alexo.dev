@@ -3,11 +3,8 @@ title: "Stop using pip freeze to create a requirements file"
 description: "Why pip freeze makes a bad requirements file, and what to use instead."
 pubDatetime: 2021-06-13T21:34:00.000Z
 tags:
-  - "Opinion"
-  - "Python"
-  - "Thoughts"
-  - "Resources"
-  - "Learning"
+  - "opinion"
+  - "python"
 ogImage: "https://alexo.dev/assets/uploads/pip-freeze-blog/pip-error-1.png"
 ---
 Dependency management be complicated sometimes
