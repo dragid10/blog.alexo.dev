@@ -3,9 +3,8 @@ title: "My Apple Rankings"
 description: "We bought one of every apple variety at Wegmans and ranked them all."
 pubDatetime: 2024-11-30T12:00:00Z
 tags:
-  - "Fun"
-  - "Slice-of-life"
-  - "Food"
+  - "slice-of-life"
+  - "food"
 ---
 Okay so this actually occured back in September, but I felt it necessary to share.
 

@@ -3,7 +3,7 @@ title: "Explaining R Markdown to a friend"
 description: "A quick reference I made for a friend explaining R Markdown basics."
 pubDatetime: 2025-02-22T21:04:00Z
 tags:
-  - "Tutorial"
+  - "tutorial"
 ---
 
 ![R Markdown](/assets/uploads/r-markdown/rmarkdown.png)

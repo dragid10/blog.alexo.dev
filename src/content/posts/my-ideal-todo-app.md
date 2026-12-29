@@ -3,9 +3,9 @@ title: "My Ideal Todo App"
 description: "A reflection on the features that would make up my ideal Todo productivity app. This would literally make me unstoppable."
 pubDatetime: 2025-03-29T12:00:00Z
 tags:
-  - "Opinion"
-  - "Reflection"
-  - "Productivity"
+  - "opinion"
+  - "reflection"
+  - "productivity"
 ---
 Every 2 months I catch myself thinking: "If I had a really smart Todo system, I would literally be unstoppable." This always leads to me trying out a bunch of Todo apps, but giving up on them after about 2 weeks. It's always frustrating because many have great features, but they either become too complicated to use consistently or too expensive to keep paying for.
 

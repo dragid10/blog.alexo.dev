@@ -3,13 +3,11 @@ title: "Connecting to TrueNAS Scale with VS Code SSH"
 description: "This is something I've been trying to figure out for the past couple of weeks."
 pubDatetime: 2021-12-02T03:00:00.000Z
 tags:
-  - "Programming"
-  - "Projects"
-  - "DevOps"
-  - "Guide"
-  - "Quick Tip"
-  - "Linux"
-  - "TIL"
+  - "tutorial"
+  - "project"
+  - "devops"
+  - "linux"
+  - "til"
 ogImage: "https://upload.wikimedia.org/wikipedia/commons/9/9a/Visual_Studio_Code_1.35_icon.svg"
 ---
 This is something I've been trying to figure out for the past couple of weeks. Trying to connect to my TrueNAS home server via VSCode remote just would not work some reason.

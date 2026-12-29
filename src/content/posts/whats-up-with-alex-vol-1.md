@@ -3,6 +3,7 @@ title: What's Up With Alex? Vol. 1
 description: A newsletter-esque post
 pubDatetime: 2026-07-27T05:55:07Z
 tags:
+  - "whats-up-with-alex"
   - "slice-of-life"
   - "hardware"
   - "reflection"

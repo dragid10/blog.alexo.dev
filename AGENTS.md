@@ -125,8 +125,8 @@ display as-is on the site (slug-based dedup). Current standard tags:
 |----------|------|
 | Format | `tutorial`, `opinion`, `reflection`, `til`, `project`, `speaking` |
 | Topic | `python`, `devops`, `linux`, `open-source`, `hardware`, `web`, `productivity` |
-| Series | `alexs-opinions` |
-| Vibe | `slice-of-life`, `media`, `career`, `learning`, `travel` |
+| Series | `alexs-opinions`, `whats-up-with-alex` |
+| Vibe | `slice-of-life`, `media`, `food`, `career`, `travel` |
 
 To add a new tag: append it to `scripts/tags.txt` (alphabetical order).
 

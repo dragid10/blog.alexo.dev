@@ -3,10 +3,8 @@ title: "Connecting to DB2 on MacOS with Python (Intel and Apple Silicon)"
 description: "Getting Python connected to IBM DB2 on macOS, on both Intel and Apple Silicon."
 pubDatetime: 2021-06-14T03:00:00.000Z
 tags:
-  - "Programming"
-  - "Guide"
-  - "Tutorial"
-  - "Python"
+  - "tutorial"
+  - "python"
 ogImage: "https://alexo.dev/assets/uploads/db2-blog/db2-blog.png"
 ---
 If you’ve tried to connect to a DB2 database using the ibm-db package, you might have run into this issue at some point.

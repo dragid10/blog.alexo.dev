@@ -3,11 +3,12 @@ title: What's Up With Alex? Vol. 3
 description: A personal catch-up on work, creative projects, Japan plans, a smart pet feeder, and the Pebble Index 01 ring.
 pubDatetime: 2026-09-25T05:34:17Z
 tags:
-  - slice-of-life
-  - media
-  - hardware
-  - reflection
-  - travel
+  - "whats-up-with-alex"
+  - "slice-of-life"
+  - "media"
+  - "hardware"
+  - "reflection"
+  - "travel"
 draft: false
 ---
 I took a bit of a break, but now I'm back. I'm here once again to answer the question that only I am capable of answering: **what's going on with Alex, Volume Three?**
